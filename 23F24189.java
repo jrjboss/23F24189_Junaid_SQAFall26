@@ -2,6 +2,7 @@ package ar.garagebilling;
 
 import java.math.BigDecimal;
 import java.util.Scanner;
+import java.util.NoSuchElementException;
 
 class GarageBilling {
 
@@ -28,13 +29,21 @@ class GarageBilling {
             if (text.matches("[0-9]+([.][0-9]{1,3})?")) {
                 return new BigDecimal(text);
             } else {
-                System.out.println("Enter a non-negative amount, for example 2.500.");
+                System.out.println("Enter a non-negative amount with up to 3 decimal places, for example 2.500.");
             }
         }
     }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
+        try {
+            calculateBill(input);
+        } catch (NoSuchElementException ex) {
+            System.out.println("Input closed. Bill cancelled.");
+        }
+    }
+
+    static void calculateBill(Scanner input) {
         int count = readNumber(input, "Number of different parts: ", 0);
         BigDecimal partsTotal = BigDecimal.ZERO;
 
